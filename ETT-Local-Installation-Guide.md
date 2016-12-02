@@ -1,3 +1,6 @@
+This document outlines the steps required to create a local installation for the Edge Testing Tool.
+This involves setting up at least three servers at this point due to the fact that the components in the architecture
+use the standard port 25 (in addition to a few other ports). The main server is the Edge server that runs the main application packaged as a springboot jar. This also hosts the XDS toolkit and a Name server which require tomcat containers. The second server is for running the SMTP service - Apache James is being used. The ccda-validator is also hosted in this server. The third server runs the Direct RI (java). A different reorganization is possible, and will need adjustments to the configuration. 
 
 ## Edge server installation steps
 ####Prerequisites:
@@ -24,7 +27,40 @@
 ## James server installation steps
 ## Direct RI server installation steps
 The original document for the installation steps is [here]
-(https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
+However it is outlined again here (in a shorter version).
+1. Install Java 8 (same steps as above): Note that the direct RI installation page recommends Java 7, we are moving to Java 8 for the whole installation. set JAVA_HOME to this path for the next steps.
+
+2. Download Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files 1.4.2
+    `unzip jce_policy-1_4_2.zip`
+For the below case the java home is : /usr/lib/jvm/java-8-openjdk-amd64
+
+     ```
+     sudo cp jce/US_export_policy.jar $JAVA_HOME/jre/lib/security
+     sudo cp jce/local_policy.jar $JAVA_HOME/jre/lib/security
+     ```
+<TODO: ETT Direct requires a different strength file>
+
+3. There is an issue with the Direct RI derby column size when importing private key in the above step. The following workaround can be used:
+
+
+1. Download  [db-derby-10.12.1.1-bin.tar.gz](http://apache.cs.utah.edu//db/derby/db-derby-10.12.1.1/db-derby-10.12.1.1-bin.tar.gz)
+2. Unzip using tar xzvf 
+3. Run ij (derby manager) after shutting down tomcat
+
+        ```
+	cd $DIRECT_HOME/apache-tomcat-7.0.59/bin
+		Sudo ./shutdown.sh
+	Cd /opt
+        $ sudo /opt/db-derby-10.12.1.1-bin/bin/ij
+      
+        > connect ‘jdbc:derby:$directhometomcat/bin/nhindconfig’;
+	> alter table nhind.certificate alter column certificatedata set data type blob(16k);
+	> Disconnect;
+	> exit;
+        #Restart tomcat and now you should be able to import.
+        >cd $DIRECT_HOME/apache-tomcat-7.0.59/bin
+	> sudo ./startup.sh
+        ```
 
 
 
