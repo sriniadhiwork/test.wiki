@@ -10,12 +10,13 @@
 1. Navigate to the ETT’s downloadable and executable .jar file (ett.jar) located in the directory located [here](https://github.com/siteadmin/ett/releases). The needed configuration information (contained within the application properties file) is [here](https://github.com/siteadmin/ett/blob/resources/installation-resources/application.properties).
 
 ```
-     sudo mkdir /sites
-     sudo mkdir /sites/ttp
-     sudo mkdir /sites/ttp/logs
+     # create /opt/ttp/logs (-p for parents create, if not present)
+     # also, opt is the parent directory; but if you choose a different dir, configure ttpservice accordingly
+     sudo mkdir -p /opt/ttp/logs
      sudo cp downloaded-ett.jar /sites/ttp
-     sudo cp downloaded-application.properties /sites/ttp
+     sudo cp downloaded-application.properties /opt/ttp
      sudo cp downloaded-ttpservice /etc/init.d    
+     sudo chmod u+x /etc/init.d/ttpservice
 ```
 
 
@@ -41,6 +42,17 @@
     ```
 
 ## Appendix B - Tomcat 7 installation
+
+    `sudo apt-get install tomcat7`
+
+
+Recommendation: Certain versions of tomcat seem to have issues, so please use tomcat-7.0.53 available [here](https://github.com/siteadmin/ett/blob/resources/installation-resources/tomcat7/apache-tomcat-7.0.53.tar.gz).
+    `sudo tar zxvf /opt/installs/apache-tomcat-7.0.53.tar.gz`
+
+1. XDS Toolkit requires additional configuration in the server.xml:
+
+2. MDHT Validator requires additional configuration.
+
 
 ## Appendic C - MySQL installation
 
