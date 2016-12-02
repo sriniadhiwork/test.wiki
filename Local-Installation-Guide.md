@@ -23,6 +23,10 @@
 
 ## James server installation steps
 ## Direct RI server installation steps
+The original document for the installation steps is [here]
+(https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
+
+
 
 ## Appendix A
 1. Install Java 8 openjdk.
