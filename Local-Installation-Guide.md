@@ -47,7 +47,7 @@
 1. Install mysql
 
      ```
-     sudo apt-get install mysql-server [root password set to: <***>]]
+     sudo apt-get install mysql-server [root password set to: <amimysqlroot>]]
      sudo mysql_secure_installation
      sudo mysql_install_db
      sudo mysql -u root -p 
@@ -56,4 +56,7 @@
      grant all on direct.*  to direct
      ```
   
-     Database schema can be found [here](https://github.com/edge-tool/ett/wiki/Database-Schema).
+     Database schema can be found [here](https://github.com/edge-tool/ett/wiki/Database-Schema). Saving this in a file createdb.sql, you can run this myqsql command:
+
+    `mysql direct -u direct < createdb.sql`
+   
