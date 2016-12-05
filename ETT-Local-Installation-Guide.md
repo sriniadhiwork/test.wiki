@@ -46,7 +46,7 @@ For the below case the java home is : /usr/lib/jvm/java-8-openjdk-amd64
 1. Download  [db-derby-10.12.1.1-bin.tar.gz](http://apache.cs.utah.edu//db/derby/db-derby-10.12.1.1/db-derby-10.12.1.1-bin.tar.gz)
 2. Unzip using tar xzvf 
 3. Run ij (derby manager) after shutting down tomcat
-        ```
+     ```
 	cd $DIRECT_HOME/apache-tomcat-7.0.59/bin
 	sudo ./shutdown.sh
 	Cd /opt
@@ -58,7 +58,7 @@ For the below case the java home is : /usr/lib/jvm/java-8-openjdk-amd64
         Restart tomcat and now you should be able to import.
         $cd $DIRECT_HOME/apache-tomcat-7.0.59/bin
 	$ sudo ./startup.sh
-        ```
+     ```
 
 
 
