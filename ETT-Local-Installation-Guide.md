@@ -46,17 +46,16 @@ For the below case the java home is : /usr/lib/jvm/java-8-openjdk-amd64
 1. Download  [db-derby-10.12.1.1-bin.tar.gz](http://apache.cs.utah.edu//db/derby/db-derby-10.12.1.1/db-derby-10.12.1.1-bin.tar.gz)
 2. Unzip using tar xzvf 
 3. Run ij (derby manager) after shutting down tomcat
-
         ```
 	cd $DIRECT_HOME/apache-tomcat-7.0.59/bin
-	Sudo ./shutdown.sh
+	sudo ./shutdown.sh
 	Cd /opt
         $ sudo /opt/db-derby-10.12.1.1-bin/bin/ij
         connect ‘jdbc:derby:$directhometomcat/bin/nhindconfig’;
 	alter table nhind.certificate alter column certificatedata set data type blob(16k);
 	disconnect;
 	exit;
-        #Restart tomcat and now you should be able to import.
+        Restart tomcat and now you should be able to import.
         $cd $DIRECT_HOME/apache-tomcat-7.0.59/bin
 	$ sudo ./startup.sh
         ```
