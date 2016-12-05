@@ -22,6 +22,21 @@ use the standard port 25 (in addition to a few other ports). The main server is 
      sudo chmod u+x /etc/init.d/ttpservice
 ```
 
+2. Installing Local XDSTOOLS Instance
+The ETT depends on a version of XDSTOOLS for its XD* related components.  The user can either point the configuration file to the public copy available online (see the default instructions) or can point to a copy running on their local system.
+
+Download the most recent version of xdstools?.war from the following link:
+[xdstools] (https://github.com/usnistgov/iheos-toolkit2/releases). This is a web archive that will need to be deployed from a local Tomcat instance.  
+ * Deploy the xdstools?.war in tomcat 
+ * Click "Toolkit configuration"
+ * Password: "easy"
+ * mkdir -p [tomcat-dir]/toolkit/external_cache/environment/NA2015
+ * Set external cache:[tomcat-dir]/toolkit/external_cache (create the directories as well)
+ * Set toolkit port to 11080.
+ * Toolkit Host: ttpedgedev.sitenv.org
+ * Default Env "NA2015"
+ * Save; set the application.properties for ett to point to this and restart.
+ * Unzip (keyAndCert.zip) [https://github.com/siteadmin/ett/blob/resources/certificates/common/xdr-tls/keyAndCert.zip] into [tomcat-dir]/toolkit/external_cache/environment/NA2015.
 
 
 ## James server installation steps
