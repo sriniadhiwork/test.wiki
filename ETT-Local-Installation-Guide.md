@@ -7,7 +7,7 @@ use the standard port 25 (in addition to a few other ports). The main server is 
 1. Java 8 openjdk (installation steps Appendix A)
 2. Tomcat 7 (installation steps Appendix B).
 3. Mysql database (installation steps Appendix C).
-4. Name server (installation steps Appendix d).
+4. Name server (installation steps Appendix D).
 
 ####Installation.
 1. Navigate to the ETT’s downloadable and executable .jar file (ett.jar) located in the directory located [here](https://github.com/siteadmin/ett/releases). The needed configuration information (contained within the application properties file) is [here](https://github.com/siteadmin/ett/blob/resources/installation-resources/application.properties).
@@ -36,7 +36,8 @@ Download the most recent version of xdstools?.war from the following link:
  * Toolkit Host: ttpedgedev.sitenv.org
  * Default Env "NA2015"
  * Save; set the application.properties for ett to point to this and restart.
- * Unzip (keyAndCert.zip) [https://github.com/siteadmin/ett/blob/resources/certificates/common/xdr-tls/keyAndCert.zip] into [tomcat-dir]/toolkit/external_cache/environment/NA2015.
+ * Unzip [keyAndCert.zip](https://github.com/siteadmin/ett/blob/resources/certificates/common/xdr-tls/keyAndCert.zip) into [tomcat-dir]/toolkit/external_cache/environment/NA2015.
+ * Configure the tomcat server.xml to use these keys for mutual TLS support; see tomcat installation steps for detals.
 
 
 ## James server installation steps
@@ -97,13 +98,36 @@ For the below case the java home is : /usr/lib/jvm/java-8-openjdk-amd64
 
 ## Appendix B - Tomcat 7 installation
 
-    `sudo apt-get install tomcat7`
+    sudo apt-get install tomcat7
 
 
 Recommendation: Certain versions of tomcat seem to have issues, so please use tomcat-7.0.53 available [here](https://github.com/siteadmin/ett/blob/resources/installation-resources/tomcat7/apache-tomcat-7.0.53.tar.gz).
-    `sudo tar zxvf /opt/installs/apache-tomcat-7.0.53.tar.gz`
+
+    sudo tar zxvf /opt/installs/apache-tomcat-7.0.53.tar.gz
+
+Also note that since the Name Server packaged with Direct comes with its own tomcat, it can be used for the toolkit 
+and validator; however for load balancing purposes, the validator is installed in the James server.
 
 1. XDS Toolkit requires additional configuration in the server.xml:
+       ```
+       <Connector port="11084"
+                SSLEnabled="true"
+                maxThreads="150"
+                secure="true"
+                protocol="HTTP/1.1"
+                scheme="https"
+                clientAuth="false"
+                SSlProtocol="TLS" sslEnabledProtocols="TLSv1.2,TLSv1.1,TLSv1"
+                SSLCipherSuite="-ALL:HIGH:!ADH:!SSLv3:!MD5:!RC4"
+                SSLCertificateFile="/opt/tomcat7/toolkit/external_cache/environment/NA2015/cert.pem"
+                SSLCertificateKeyFile="/opt/tomcat7/toolkit/external_cache/environment/NA2015/key.pem"
+                keystoreFile="/opt/tomcat7/toolkit/external_cache/environment/NA2015/keystore"
+                keystorePass="changeit"
+                keyAlias="1"
+                truststoreFile="/opt/tomcat7/toolkit/external_cache/environment/XDR/keystore"
+                truststorePass="changeit"
+                />
+       ```
 
 2. MDHT Validator requires additional configuration.
 
@@ -125,4 +149,12 @@ Recommendation: Certain versions of tomcat seem to have issues, so please use to
      Database schema can be found [here](https://github.com/edge-tool/ett/wiki/Database-Schema). Saving this in a file createdb.sql, you can run this myqsql command:
 
     `mysql direct -u direct < createdb.sql`
-   
+
+
+##Appendix D - Name server
+
+Follow the "Direct RI server steps" - since it comes with name services.
+
+Also, Apache installation is recommended for URL rewrite to make the ETT available
+through 443 using https.
+
