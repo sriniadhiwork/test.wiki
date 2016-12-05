@@ -10,7 +10,8 @@ use the standard port 25 (in addition to a few other ports). The main server is 
 4. Name server (installation steps Appendix D).
 
 ####Installation.
-1. Navigate to the ETT’s downloadable and executable .jar file (ett.jar) located in the directory located [here](https://github.com/siteadmin/ett/releases). The needed configuration information (contained within the application properties file) is [here](https://github.com/siteadmin/ett/blob/resources/installation-resources/application.properties).
+
+Step 1. Navigate to the ETT’s downloadable and executable .jar file (ett.jar) located in the directory located [here](https://github.com/siteadmin/ett/releases). The needed configuration information (contained within the application properties file) is [here](https://github.com/siteadmin/ett/blob/resources/installation-resources/application.properties).
 
 ```
      # create /opt/ttp/logs (-p for parents create, if not present)
@@ -22,7 +23,8 @@ use the standard port 25 (in addition to a few other ports). The main server is 
      sudo chmod u+x /etc/init.d/ttpservice
 ```
 
-2. Installing Local XDSTOOLS Instance
+Step 2. Installing Local XDSTOOLS Instance.
+
 The ETT depends on a version of XDSTOOLS for its XD* related components.  The user can either point the configuration file to the public copy available online (see the default instructions) or can point to a copy running on their local system.
 
 Download the most recent version of xdstools?.war from the following link:
@@ -155,8 +157,52 @@ and validator; however for load balancing purposes, the validator is installed i
 
 ##Appendix D - Name server
 
-Follow the "Direct RI server steps" - since it comes with name services.
+Follow the "Direct RI server steps" - since it comes with name services (the steps corresponding to James server
+need to be skipped, since ETT has a listener in the port 25).
 
 Also, Apache installation is recommended for URL rewrite to make the ETT available
-through 443 using https.
+through 443 using https. For proxy and ssl support additional steps maybe required.
 
+```
+   sudo apt-get install apache2
+   sudo a2enmod proxy_http
+   sudo a2enmod ssl
+```
+
+   For ssl configuration the following steps maybe required:
+   - copy the p12, key, cert files to /opt/ttp/certificates/private
+   - create a pp.out in the same directory to echo the passphrase for bypassing sslpassphrasedialog on restart
+   - add these two lines to ssl config     
+```
+        SSLCertificateFile    /opt/ttp/certificates/private/star.crt
+        SSLCertificateKeyFile /opt/ttp/certificates/private/star.key
+```
+
+
+   If you have a passphrase you may want to add this to ports.conf under <IfModule mod_ssl.c>
+
+```
+   SSLPassPhraseDialog exec:/opt/ttp/certificates/private/pp.out
+```
+
+   Add these lines in the site conf files:
+```
+    <VirtualHost *:80>
+        DocumentRoot /var/www
+        ServerName ttpedgedev.sitenv.org
+        ProxyPreserveHost On
+        SSLProxyEngine on
+        TimeOut 10000
+        ProxyTimeout 10000
+        Redirect    301    /     https://ttpedgedev.sitenv.org/ttp/
+```
+
+   and correspondingly in the ssl config:
+```
+       SSLProxyEngine on
+        Redirect 301 / https://ttpedgedev.sitenv.org/ttp
+        TimeOut 10000
+        ProxyTimeout 10000
+        ProxyPass       /ttp    https://ttpedgedev.sitenv.org:12080/ttp
+        ProxyPassReverse        /ttp    https://ttpedgedev.sitenv.org:12080/ttp
+```
