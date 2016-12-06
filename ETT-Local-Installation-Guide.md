@@ -128,7 +128,7 @@ and validator; however for load balancing purposes, the validator is installed i
                 keystoreFile="/opt/tomcat7/toolkit/external_cache/environment/NA2015/keystore"
                 keystorePass="changeit"
                 keyAlias="1"
-                truststoreFile="/opt/tomcat7/toolkit/external_cache/environment/XDR/keystore"
+                truststoreFile="/opt/tomcat7/toolkit/external_cache/environment/NA2015/keystore"
                 truststorePass="changeit"
                 />
        ```
