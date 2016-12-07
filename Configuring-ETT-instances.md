@@ -16,7 +16,7 @@ direct services:
   cd /opt/direct/DirectDNSServices/DirectDNSServer/bin
   sudo ./DirectDNSServer start
   
-##Configuring the AMI to point to your domain
+##Configuring the instances to point to your domain
 
 #### Direct certificate settings for your domain
 Pls update /opt/certificates folders: good/aia folders with appropriate keys for your domain.
