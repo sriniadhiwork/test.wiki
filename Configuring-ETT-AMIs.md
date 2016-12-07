@@ -1,28 +1,44 @@
+##Startup
+edgeserver: 
+  Name services
+  cd /opt/tomcat7/bin
+  sudo ./startup.sh
+  cd /opt/direct/DirectDNSServices/DirectDNSServer/bin
+  sudo ./DirectDNSServer start
 
+jamesserver:
+  cd /opt/james/bin
+  sudo ./james start
+
+direct services:
+  cd /opt/tomcat7/bin
+  sudo ./startup.sh
+  cd /opt/direct/DirectDNSServices/DirectDNSServer/bin
+  sudo ./DirectDNSServer start
+  
 ##Configuring the AMI to point to your domain
 
-#### SSL configurations
+#### Direct certificate settings for your domain
+Pls update /opt/certificates folders: good/aia folders with appropriate keys for your domain.
+Also these certs need to be published to the DNS using 
 
-1. Once you have the the PKCS12 files for enabling SSL, these are the places you have to configure:
+http://edgeserver:8081/config-ui 
+credentials: admin/adm1nD1r3ct
+update the trust anchors and certificates for your second domain.
 
-/opt/ttp/application.properties - uncomment the following lines and fill in the values
-```
-#1a.ssl options - comment if ssl not required
-#server.ssl.key-store = /opt/ttp/certificates/private/yourdomainkey.p12
-#server.ssl.key-store-password =
-#server.ssl.keyStoreType = PKCS12
-#in case of multipe leys you will need the alias to identify
-#server.ssl.keyAlias = tomcat
-#server.ssl.ciphers=ECDHE-RSA-AES256-GCM-SHA384,ECDHE_RSA_WITH_AES_256_CBC_SHA384,TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,TLS_RSA_WITH_AES_256_CBC_SHA256,TLS_RSA_WITH_AES_256_CBC_SHA
-#server.ssl.protocol=TLS
-```
+http://directserver:8081/config-ui 
+credentials: admin/adm1nD1r3ct
+update the trust anchors and certificates for your second domain.
 
-/etc/apache2/sites-enabled/000-default.conf
-
-```
-       #uncomment this for forcing ssl
-       #Redirect    301    /     https://ttpedgedev.sitenv.org/ttp/
-```
+#### SSL configurations for mutual-TLS for XDS
+Pls update /opt/certificates/xdr files: keystore, keystore.p12, key.pem, cert.pem
 
 
-2. 
+#### James server configuration
+Create users for your domain and populate the mailboxes for IMAP/
+
+#### Optional: SSL configurations for HTTPS 
+
+SSL can be enabled through apache and/or springboot combination.
+Pls update /opt/ttp/application.properties, /opt/certificates/private and/or /etc/apache2 conf files.
+
