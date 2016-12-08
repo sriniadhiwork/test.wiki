@@ -1,3 +1,51 @@
+##Configuring the instances to point to your domain
+
+ETT architecture requires three instances and three domains for running all the components: we will refer to them as edgedomain, jamesdomain, directdomain. The instances are functional with pre-configured domains for these parameters:
+ttpedgedev.sitenv.org, ttpdsdev.sitenv.org, ttpds2.sitenv.org. After instantiating you will have to follow the outlined steps to point these settings to your own domains with appropriate certificates.
+
+Please note that in addition to pointing DNS A records for the corresponding domain names to these servers,
+since edgedomain and directdomain also run their own name servers (due to the fact that the certificates need to be published in the DNS for direct) - you may have to add glue records for these two domains as well pointing to the corresponding ips.  Finally, */opt/ttp/application.properties* and */opt/ttp/smtptestcases.json* need to be updated to reflect these domain changes.
+
+#### Direct certificate settings for your domain
+Pls update /opt/certificates folders: 
+1. good/aia folders with appropriate keys for your domain.
+
+1a. Also these certs need to be published to the DNS by following the the instructions [here](https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
+for these two servers:
+
+- Create the domain for edgeserver.
+http://edgeserver-ip:8081/config-ui 
+credentials: admin/adm1nD1r3ct
+Update the trust anchors and certificates for your edgeserver domain.
+
+- Create the domain for directserver.
+http://directserver-ip:8081/config-ui 
+credentials: admin/adm1nD1r3ct
+Update the trust anchors and certificates for your directserver domain.
+
+In addition, follow the instructions from the above guide to create a user called *hisptesting* 
+  in the James. If you are using address bound certificate for this domain, you may need to create a certificate
+  and upload that as well.
+
+After you complete the above steps successfully, you should be able to view their certs in the DNS
+
+$ dig directserver CERT
+$ dig edgeserver CERT
+
+#### SSL configurations for mutual-TLS for XDS
+Pls update /opt/certificates/xdr files: keystore, keystore.p12, key.pem, cert.pem
+
+
+#### James server configuration
+Create users for your domain and populate the mailboxes for IMAP:
+addusers.sh and the mailbox contents for the user accounts [here] (https://github.com/siteadmin/ett/tree/resources/installation-resources/james)
+
+#### Optional: SSL configurations for HTTPS 
+
+SSL can be enabled through apache and/or springboot combination.
+Pls update /opt/ttp/application.properties, /opt/certificates/private and/or /etc/apache2 conf files.
+
+
 ##Startup
 edgeserver: 
   Name services
@@ -27,40 +75,14 @@ direct services:
   sudo ./DirectDNSServer start
 ```
   
-##Configuring the instances to point to your domain
-
-You will require three domains: edgedomain, jamesdomain, directdomain.
-Please note that in addition to pointing DNS A records for the corresponding domain names to these servers,
-since edgedomain and directdomain also run their own name servers (due to the fact that the certificates need to be published in the DNS for direct) - you may have to add glue records for these two domains as well pointing to the corresponding ips. You will also need to update /opt/ttp/application.properties and /opt/ttp/smtptestcases.json to reflect these domain changes.
-
-#### Direct certificate settings for your domain
-Pls update /opt/certificates folders: good/aia folders with appropriate keys for your domain.
-Also these certs need to be published to the DNS using 
-
-http://edgeserver:8081/config-ui 
-credentials: admin/adm1nD1r3ct
-You will have to create your domain using the instructions [here](https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
-
-http://directserver:8081/config-ui 
-credentials: admin/adm1nD1r3ct
-update the trust anchors and certificates for your second domain.
-
-
-#### SSL configurations for mutual-TLS for XDS
-Pls update /opt/certificates/xdr files: keystore, keystore.p12, key.pem, cert.pem
-
-
-#### James server configuration
-Create users for your domain and populate the mailboxes for IMAP:
-addusers.sh and the mailbox contents for the user accounts [here] (https://github.com/siteadmin/ett/tree/resources/installation-resources/james)
-
-#### Optional: SSL configurations for HTTPS 
-
-SSL can be enabled through apache and/or springboot combination.
-Pls update /opt/ttp/application.properties, /opt/certificates/private and/or /etc/apache2 conf files.
 
 
 #### Maintenance notes
 1. Please remove /opt/ttp/ccda_objectives.txt to reflect the refresh github resources periodically.
-2. 
+2. Please avail these logs for troubleshooting
+     ett - /opt/ttp/logs/catalina.out @ edgeserver
+     toolkit - /opt/tomcat7/logs/catalina.out @ edgeserver
+      - nameserver issues same as above
+     validator - /opt/tomcat7/logs/catalina.out @jamesserver
+
 
