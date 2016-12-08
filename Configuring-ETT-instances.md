@@ -89,6 +89,9 @@ direct services:
      toolkit - /opt/tomcat7/logs/catalina.out @ edgeserver
 
      nameserver issues same as above
+
+     james issues - /opt/james/logs @jamesserver
+
      validator - /opt/tomcat7/logs/catalina.out @jamesserver
 
 
