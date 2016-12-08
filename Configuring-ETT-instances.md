@@ -1,3 +1,5 @@
+ONC has made the AMIs (Amazon Machine Images) required to enable setting up ETT instances; these are currently available as private images and can be requested from ONC by providing your AWS account id.
+
 ##Configuring the instances to point to your domain
 
 ETT architecture requires three instances and three registered domains for running all the components: we will refer to these three domains as edgedomain, jamesdomain, directdomain. The provided instances are functional with these pre-configured parameters for the above three domains:
