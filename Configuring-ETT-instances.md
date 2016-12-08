@@ -24,13 +24,14 @@ http://directserver-ip:8081/config-ui
 credentials: admin/adm1nD1r3ct
 Update the trust anchors and certificates for your directserver domain.
 
-3. In addition, follow the instructions from the above guide to create a user called *hisptesting* 
+3 . In addition, follow the instructions from the above guide to create a user called *hisptesting* 
   in the directserver James - this is the account from which ETT communicates to the Receiving HISP test cases. If you are using address bound certificate for this domain, you may need to create a certificate
   and upload that as well.
 
 After you complete the above steps successfully, you should be able to view their certs in the DNS
 
 $ dig directserver CERT
+
 $ dig edgeserver CERT
 
 #### SSL configurations for mutual-TLS for XDS
@@ -82,8 +83,10 @@ direct services:
 1. Please remove /opt/ttp/ccda_objectives.txt to reflect the refresh github resources periodically.
 2. Please avail these logs for troubleshooting
      ett - /opt/ttp/logs/catalina.out @ edgeserver
+
      toolkit - /opt/tomcat7/logs/catalina.out @ edgeserver
-      - nameserver issues same as above
+
+     nameserver issues same as above
      validator - /opt/tomcat7/logs/catalina.out @jamesserver
 
 
