@@ -1,6 +1,6 @@
 ##Configuring the instances to point to your domain
 
-ETT architecture requires three instances and three domains for running all the components: we will refer to them as edgedomain, jamesdomain, directdomain. The instances are functional with pre-configured domains for these parameters:
+ETT architecture requires three instances and three registered domains for running all the components: we will refer to these three domains as edgedomain, jamesdomain, directdomain. The provided instances are functional with these pre-configured parameters for the above three domains:
 ttpedgedev.sitenv.org, ttpdsdev.sitenv.org, ttpds2.sitenv.org. After instantiating you will have to follow the outlined steps to point these settings to your own domains with appropriate certificates.
 
 Please note that in addition to pointing DNS A records for the corresponding domain names to these servers,
