@@ -1,4 +1,4 @@
-ONC has made the AMIs (Amazon Machine Images) required to enable setting up ETT instances; these are currently available as private images and can be requested from ONC by providing your AWS account id.
+ONC has made the AMIs (Amazon Machine Images) required to enable setting up ETT instances; these are currently available as private images and can be requested from ONC by providing your AWS account id. This document details the steps necessary to configure the instantiated AMIs.
 
 ##Configuring the instances to point to your domain
 
