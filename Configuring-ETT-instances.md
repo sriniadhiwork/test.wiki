@@ -75,6 +75,7 @@ direct services:
   sudo ./startup.sh
   cd /opt/direct/DirectDNSServices/DirectDNSServer/bin
   sudo ./DirectDNSServer start
+  cd /opt/direct/apache-james-3.0-beta4/bin
 ```
   
 
