@@ -8,9 +8,10 @@ since edgedomain and directdomain also run their own name servers (due to the fa
 
 #### Direct certificate settings for your domain
 Pls update /opt/certificates folders: 
-1. good/aia folders with appropriate keys for your domain.
 
-1a. Also these certs need to be published to the DNS by following the the instructions [here](https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
+1. good/aia folders with appropriate keys for your domain. Populate the good folder with the private key cert (and public cert) for edgedomain. These are used by the ETT Direct component. Use the same certs for the next step in creating the edgeserver domain which publishes the certs to DNS.
+
+2. Also these certs need to be published to the DNS by following the the instructions [here](https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
 for these two servers:
 
 - Create the domain for edgeserver.
@@ -23,8 +24,8 @@ http://directserver-ip:8081/config-ui
 credentials: admin/adm1nD1r3ct
 Update the trust anchors and certificates for your directserver domain.
 
-In addition, follow the instructions from the above guide to create a user called *hisptesting* 
-  in the James. If you are using address bound certificate for this domain, you may need to create a certificate
+3. In addition, follow the instructions from the above guide to create a user called *hisptesting* 
+  in the directserver James - this is the account from which ETT communicates to the Receiving HISP test cases. If you are using address bound certificate for this domain, you may need to create a certificate
   and upload that as well.
 
 After you complete the above steps successfully, you should be able to view their certs in the DNS
