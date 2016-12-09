@@ -86,14 +86,17 @@ direct services:
 #### Maintenance notes
 1. Please remove /opt/ttp/ccda_objectives.txt to reflect the refresh github resources periodically.
 2. Please avail these logs for troubleshooting
-     ett - /opt/ttp/logs/catalina.out @ edgeserver
+     ett - /opt/ttp/logs/catalina.out @edgeserver
 
-     toolkit - /opt/tomcat7/logs/catalina.out @ edgeserver
+     toolkit - /opt/tomcat7/logs/catalina.out @edgeserver
 
-     nameserver issues same as above
+     DNS issues for edgeserver - /opt/tomcat7/logs/catalina.out @edgeserver
 
      james issues - /opt/james/logs @jamesserver
 
      validator - /opt/tomcat7/logs/catalina.out @jamesserver
+3. The toolkit may need periodic updates; more info can be found (here)[https://github.com/usnistgov/iheos-toolkit2]
+   Also the ccda validator updates are available [here](https://github.com/siteadmin/referenceccdavalidator/releases)
+   and the technical Support [here](https://groups.google.com/d/forum/edge-test-tool) or edge-testing-tool@googlegroups.com
 
 
