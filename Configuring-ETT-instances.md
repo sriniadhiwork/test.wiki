@@ -95,7 +95,7 @@ direct services:
      james issues - /opt/james/logs @jamesserver
 
      validator - /opt/tomcat7/logs/catalina.out @jamesserver
-3. The toolkit may need periodic updates; more info can be found (here)[https://github.com/usnistgov/iheos-toolkit2]
+3. The toolkit may need periodic updates; more info can be found [here](https://github.com/usnistgov/iheos-toolkit2)
    Also the ccda validator updates are available [here](https://github.com/siteadmin/referenceccdavalidator/releases)
    and the technical Support [here](https://groups.google.com/d/forum/edge-test-tool) or edge-testing-tool@googlegroups.com
 
