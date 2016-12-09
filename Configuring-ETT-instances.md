@@ -9,9 +9,9 @@ Please note that in addition to pointing DNS A records for the corresponding dom
 since edgedomain and directdomain also run their own name servers (due to the fact that the certificates need to be published in the DNS for direct) - you may have to add glue records for these two domains as well pointing to the corresponding ips.  Finally, */opt/ttp/application.properties* and */opt/ttp/smtptestcases.json* need to be updated to reflect these domain changes.
 
 #### Direct certificate settings for your domain
-Pls update /opt/certificates folders: 
+Pls update /opt/certificates folders:
 
-1. good/aia folders with appropriate keys for your domain. Populate the good folder with the private key cert (and public cert) for edgedomain. These are used by the ETT Direct component. Use the same certs for the next step in creating the edgeserver domain which publishes the certs to DNS.
+1. good/aia folders with appropriate certificates for your domain for the [Direct Send component](https://ttpedge.sitenv.org/ttp/#/direct/send). Populate the good folder with the security cert (PKCS#12) for edgedomain. Use the same certs for the next step in creating the edgeserver domain which publishes the certs to DNS. If you want to update the downloadable URLs shown in the in the [ETT direct page](https://ttpedge.sitenv.org/ttp/#/direct), you have to update the /opt/ttp/direct_certificates_links.json correspondingly. 
 
 2. Also these certs need to be published to the DNS by following the the instructions [here](https://github.com/meaningfuluse/mu2/blob/master/transport/direct-hello-world.md)
 for these two servers:
